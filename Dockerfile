@@ -8,7 +8,7 @@ COPY --from=node:24-trixie-slim --chown=root:root /usr/local/lib/node_modules /u
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-    openjdk-21-jre-headless \
+    openjdk-25-jre-headless \
     && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN npm install -g firebase-tools@16.0 \
