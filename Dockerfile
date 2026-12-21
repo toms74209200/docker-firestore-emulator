@@ -3,11 +3,12 @@
 
 FROM debian:trixie-slim
 
-COPY --from=node:24-trixie-slim --chown=root:root /usr/local/bin /usr/bin
-COPY --from=node:24-trixie-slim --chown=root:root /usr/local/lib/node_modules /usr/lib/node_modules
+COPY --from=node:26-trixie-slim --chown=root:root /usr/local/bin /usr/bin
+COPY --from=node:26-trixie-slim --chown=root:root /usr/local/lib/node_modules /usr/lib/node_modules
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+    libatomic1 \
     openjdk-25-jre-headless \
     && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*
 
