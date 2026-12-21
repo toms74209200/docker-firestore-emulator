@@ -8,6 +8,7 @@ COPY --from=node:26-trixie-slim --chown=root:root /usr/local/lib/node_modules /u
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+    libatomic1 \
     openjdk-25-jre-headless \
     && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*
 
